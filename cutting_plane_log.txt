@@ -1,0 +1,45 @@
+=== CUTTING PLANE METHOD (GOMORY) ===
+Started at: 2025-08-29 22:27:30
+
+STEP 1: Solving Initial LP Relaxation
+--------------------------------------------------
+Initial LP relaxation solved with objective value: 9.000000
+Solution:
+  x0 = 2.000000 (integer)
+  x1 = 1.500000 (fractional)
+
+STEP 2: Adding Cutting Planes
+--------------------------------------------------
+
+Iteration 1:
+Checking 2 variables for fractional parts...
+Variable x0: value = 2.000000, sign = Int
+  Fractional part: 0.000000
+Variable x1: value = 1.500000, sign = Int
+  Fractional part: 0.500000
+  New most fractional variable: x1
+Most fractional variable: x1 = 1.500000 (fractional part: 0.500000)
+Selected Simple Rounding cut with violation: 0.500000
+Cut validation passed: violation = 0.500000
+Generated cut: +1.000x1 <= 1.000
+New objective value: 8.750000
+Solution:
+  x0 = 2.250000 (fractional)
+  x1 = 1.000000 (integer)
+
+Iteration 2:
+Checking 2 variables for fractional parts...
+Variable x0: value = 2.250000, sign = Int
+  Fractional part: 0.250000
+  New most fractional variable: x0
+Variable x1: value = 1.000000, sign = Int
+  Fractional part: 0.000000
+Most fractional variable: x0 = 2.250000 (fractional part: 0.250000)
+Selected Variable Bound cut with violation: 0.750000
+Cut validation passed: violation = 0.750000
+Generated cut: -1.000x0 <= -3.000
+Problem became infeasible after adding cut.
+
+Algorithm terminated after 2 iterations.
+Finished at: 2025-08-29 22:27:30
+No integer solution found within iteration limit.

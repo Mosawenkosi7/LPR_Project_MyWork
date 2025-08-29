@@ -1,45 +1,98 @@
-=== CUTTING PLANE METHOD (GOMORY) ===
-Started at: 2025-08-29 22:27:30
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                        CUTTING PLANE METHOD (GOMORY)                        ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+Started at: 2025-08-29 23:03:48
 
-STEP 1: Solving Initial LP Relaxation
---------------------------------------------------
-Initial LP relaxation solved with objective value: 9.000000
-Solution:
-  x0 = 2.000000 (integer)
-  x1 = 1.500000 (fractional)
+🟢 ═══════════════════════════════════════════════════════════════════════════════
+🟢                              INITIAL LP MODEL
+🟢 ═══════════════════════════════════════════════════════════════════════════════
+🟢 Maximize: 3x1 + 2x2
+🟢
+🟢 Subject to:
+🟢   x1 + x2 ≤ 3.5
+🟢   2x1 + x2 ≤ 5.5
+🟢
+🟢   x1 ≥ 0, integer, x2 ≥ 0, integer
+🟢 ═══════════════════════════════════════════════════════════════════════════════
 
-STEP 2: Adding Cutting Planes
---------------------------------------------------
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                           STEP 1: SOLVE LP RELAXATION                       ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+📊 Starting Primal Simplex method...
+📈 Simplex iterations completed (pivot details suppressed for clarity)
+📊 Algorithm converged in multiple iterations
+Using Primal Simplex method for maximization problem.
 
-Iteration 1:
-Checking 2 variables for fractional parts...
-Variable x0: value = 2.000000, sign = Int
-  Fractional part: 0.000000
-Variable x1: value = 1.500000, sign = Int
-  Fractional part: 0.500000
-  New most fractional variable: x1
+🟢 ═══════════════════════════════════════════════════════════════════════════════
+🟢                         LP RELAXATION - OPTIMAL SOLUTION
+🟢 ═══════════════════════════════════════════════════════════════════════════════
+🟢 Objective Value: 9.000000
+🟢
+🟢 Variable Values:
+🟢   x1 = 2.000000 ✅ (integer)
+🟢   x2 = 1.500000 ❌ (fractional)
+🟢 ═══════════════════════════════════════════════════════════════════════════════
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                        STEP 2: APPLY CUTTING PLANES                         ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        ITERATION 1: GENERATE GOMORY CUT                        │
+└─────────────────────────────────────────────────────────────────────────────┘
 Most fractional variable: x1 = 1.500000 (fractional part: 0.500000)
 Selected Simple Rounding cut with violation: 0.500000
 Cut validation passed: violation = 0.500000
-Generated cut: +1.000x1 <= 1.000
-New objective value: 8.750000
-Solution:
-  x0 = 2.250000 (fractional)
-  x1 = 1.000000 (integer)
+✅ Generated Gomory cut: +1.000x1 <= 1.000
+💡 Cut type: Simple Rounding
+💡 Current solution violates cut by: 0.500000
+💡 This cut will eliminate the current fractional solution.
 
-Iteration 2:
-Checking 2 variables for fractional parts...
-Variable x0: value = 2.250000, sign = Int
-  Fractional part: 0.250000
-  New most fractional variable: x0
-Variable x1: value = 1.000000, sign = Int
-  Fractional part: 0.000000
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                     ITERATION 1: ADD CUT AND RE-SOLVE                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+📝 Cut added as constraint 3: +1.000x1 <= 1.000
+🔄 Solving updated LP with new constraint...
+📊 Starting Primal Simplex method...
+📈 Simplex iterations completed (pivot details suppressed for clarity)
+📊 Algorithm converged in multiple iterations
+🟢 ═══════════════════════════════════════════════════════════════════════════════
+🟢                         ITERATION 1 RESULT - OPTIMAL SOLUTION
+🟢 ═══════════════════════════════════════════════════════════════════════════════
+🟢 Objective Value: 8.750000
+🟢
+🟢 Variable Values:
+🟢   x1 = 2.250000 ❌ (fractional)
+🟢   x2 = 1.000000 ✅ (integer)
+🟢 ═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        ITERATION 2: GENERATE GOMORY CUT                        │
+└─────────────────────────────────────────────────────────────────────────────┘
 Most fractional variable: x0 = 2.250000 (fractional part: 0.250000)
 Selected Variable Bound cut with violation: 0.750000
 Cut validation passed: violation = 0.750000
-Generated cut: -1.000x0 <= -3.000
-Problem became infeasible after adding cut.
+✅ Generated Gomory cut: -1.000x0 <= -3.000
+💡 Cut type: Variable Bound
+💡 Current solution violates cut by: 0.750000
+💡 This cut will eliminate the current fractional solution.
 
-Algorithm terminated after 2 iterations.
-Finished at: 2025-08-29 22:27:30
-No integer solution found within iteration limit.
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                     ITERATION 2: ADD CUT AND RE-SOLVE                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+📝 Cut added as constraint 4: -1.000x0 <= -3.000
+🔄 Solving updated LP with new constraint...
+📊 Starting Primal Simplex method...
+📊 Simplex terminated with status: Infeasible
+❌ Problem became infeasible after adding cut.
+   This indicates we've cut too deeply. Checking previous solution...
+✅ Found feasible integer solution by rounding: objective = 8.000000
+🟢 ═══════════════════════════════════════════════════════════════════════════════
+🟢                         ROUNDED INTEGER SOLUTION - OPTIMAL SOLUTION
+🟢 ═══════════════════════════════════════════════════════════════════════════════
+🟢 Objective Value: 8.000000
+🟢
+🟢 Variable Values:
+🟢   x1 = 2.000000 ✅ (integer)
+🟢   x2 = 1.000000 ✅ (integer)
+🟢 ═══════════════════════════════════════════════════════════════════════════════
